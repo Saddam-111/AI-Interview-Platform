@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Lightbulb, Zap, MessageSquare, FileText, Code, User, Send, Bot } from 'lucide-react';
 import { aiAPI } from '../utils/api';
 import Card from '../components/ui/Card';
+import Button from '../components/ui/Button';
 
 const AIChat = () => {
   const [messages, setMessages] = useState([
@@ -64,20 +65,20 @@ const AIChat = () => {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="space-y-6 h-[calc(100vh-8rem)] flex flex-col"
+      className="space-y-6 h-[calc(100vh-4rem)] flex flex-col"
     >
       {/* Header */}
       <motion.div variants={itemVariants}>
-        <h1 className="font-serif text-3xl text-white mb-2">AI Interview Coach</h1>
-        <p className="text-white/40">Get personalized guidance and tips</p>
+        <h1 className="font-serif text-3xl text-brand-deep-green mb-1">AI Interview Coach</h1>
+        <p className="text-brand-secondary">Get personalized guidance and tips</p>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 flex-1">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
         {/* Chat Area */}
-        <motion.div variants={itemVariants} className="lg:col-span-3 flex flex-col">
-          <Card className="flex-1 flex flex-col overflow-hidden">
+        <motion.div variants={itemVariants} className="lg:col-span-9 flex flex-col">
+          <Card className="flex-1 flex flex-col overflow-hidden border-brand-soft-border" padding="none">
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="flex-1 overflow-y-auto p-6 space-y-5">
               {messages.map((msg, i) => (
                 <motion.div
                   key={i}
@@ -85,20 +86,20 @@ const AIChat = () => {
                   animate={{ opacity: 1, y: 0 }}
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
-                  <div className={`max-w-[80%] p-4 rounded-2xl ${
+                  <div className={`max-w-[80%] p-5 rounded-xl ${
                     msg.role === 'user' 
-                      ? 'bg-violet-500/20 text-white' 
-                      : 'bg-white/[0.02] text-white/80'
+                      ? 'bg-brand-forest text-white' 
+                      : 'bg-brand-white border border-brand-soft-border text-brand-primary'
                   }`}>
                     {msg.role === 'assistant' && (
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center">
-                          <Bot className="w-3 h-3 text-white" />
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="w-7 h-7 rounded-full bg-brand-forest flex items-center justify-center text-white">
+                          <Bot className="w-4 h-4" />
                         </div>
-                        <span className="text-xs text-violet-400">AI Coach</span>
+                        <span className="text-xs font-semibold text-brand-deep-green uppercase tracking-wider">AI Coach</span>
                       </div>
                     )}
-                    <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                    <p className="text-sm whitespace-pre-wrap leading-relaxed">{msg.content}</p>
                   </div>
                 </motion.div>
               ))}
@@ -108,11 +109,11 @@ const AIChat = () => {
                   animate={{ opacity: 1 }}
                   className="flex justify-start"
                 >
-                  <div className="bg-white/[0.02] p-4 rounded-2xl">
-                    <div className="flex gap-1">
-                      <div className="w-2 h-2 bg-white/30 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                      <div className="w-2 h-2 bg-white/30 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                      <div className="w-2 h-2 bg-white/30 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                  <div className="bg-brand-offwhite p-5 rounded-xl border border-brand-soft-border">
+                    <div className="flex gap-2">
+                      <div className="w-2 h-2 rounded-full bg-brand-muted animate-bounce" style={{ animationDelay: '0ms' }} />
+                      <div className="w-2 h-2 rounded-full bg-brand-muted animate-bounce" style={{ animationDelay: '150ms' }} />
+                      <div className="w-2 h-2 rounded-full bg-brand-muted animate-bounce" style={{ animationDelay: '300ms' }} />
                     </div>
                   </div>
                 </motion.div>
@@ -121,35 +122,35 @@ const AIChat = () => {
             </div>
 
             {/* Input */}
-            <div className="p-4 border-t border-white/5">
-              <div className="flex gap-3">
+            <div className="p-6 border-t border-brand-soft-border bg-brand-white">
+              <div className="flex gap-3 max-w-xl">
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
                   placeholder="Ask me anything about interviews..."
-                  className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
+                  className="flex-1 input-field"
                 />
-                <button
+                <Button
                   onClick={handleSendMessage}
                   disabled={loading || !input.trim()}
-                  className="p-4 rounded-xl bg-white text-black hover:bg-white/90 transition-colors disabled:opacity-50"
-                >
-                  <Send className="w-5 h-5" />
-                </button>
+                  variant="primary"
+                  icon={Send}
+                  size="sm"
+                />
               </div>
             </div>
           </Card>
         </motion.div>
 
         {/* Sidebar */}
-        <div className="space-y-4">
+        <div className="space-y-4 lg:col-span-3">
           {/* Quick Actions */}
           <motion.div variants={itemVariants}>
-            <Card>
-              <h3 className="font-medium text-white mb-4 flex items-center gap-2">
-                <Zap className="w-4 h-4 text-violet-400" />
+            <Card padding="md">
+              <h3 className="font-medium text-brand-deep-green mb-4 flex items-center gap-2">
+                <Zap className="w-4 h-4 text-brand-coral" />
                 Quick Actions
               </h3>
               <div className="space-y-2">
@@ -160,9 +161,9 @@ const AIChat = () => {
                       setInput(action.prompt);
                     }}
                     disabled={loading}
-                    className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/[0.02] text-white/60 hover:text-white hover:bg-white/[0.05] transition-colors text-sm"
+                    className="w-full flex items-center gap-3 px-4 py-3 rounded-md border border-brand-soft-border text-brand-secondary text-sm text-left transition-base hover:bg-brand-offwhite hover:text-brand-forest disabled:opacity-50"
                   >
-                    <action.icon className="w-4 h-4 text-violet-400" />
+                    <action.icon className="w-4 h-4 text-brand-muted" />
                     {action.label}
                   </button>
                 ))}
@@ -172,14 +173,14 @@ const AIChat = () => {
 
           {/* Tips */}
           <motion.div variants={itemVariants}>
-            <Card className="bg-gradient-to-br from-violet-500/10 to-cyan-500/10 border-violet-500/20">
+            <Card className="border-brand-forest/20 bg-brand-white" padding="md">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center flex-shrink-0">
-                  <Lightbulb className="w-5 h-5 text-white" />
+                <div className="w-10 h-10 rounded-lg bg-brand-light-green flex items-center justify-center text-brand-deep-green flex-shrink-0">
+                  <Lightbulb className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-medium text-white mb-1">Pro Tip</h4>
-                  <p className="text-sm text-white/50">
+                  <h4 className="font-medium text-brand-deep-green mb-1">Pro Tip</h4>
+                  <p className="text-sm text-brand-secondary">
                     Be specific with your questions for better answers. Ask about specific roles, companies, or scenarios!
                   </p>
                 </div>

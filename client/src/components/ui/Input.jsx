@@ -11,21 +11,19 @@ const Input = forwardRef(({
   ...props 
 }, ref) => {
   const [showPassword, setShowPassword] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
-
   const isPassword = type === 'password';
   const inputType = isPassword && showPassword ? 'text' : type;
 
   return (
     <div className="w-full">
       {label && (
-        <label className="block text-xs uppercase tracking-widest text-white/40 mb-2">
+        <label className="label">
           {label}
         </label>
       )}
       <div className="relative">
         {Icon && (
-          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30">
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-muted">
             <Icon className="w-5 h-5" />
           </div>
         )}
@@ -33,29 +31,22 @@ const Input = forwardRef(({
           ref={ref}
           type={inputType}
           className={`
-            w-full px-4 py-3 ${Icon ? 'pl-12' : ''} ${isPassword ? 'pr-12' : ''}
-            bg-white/5 rounded-xl
-            border border-white/10
-            text-white placeholder-white/30
-            transition-all duration-300
-            focus:outline-none
+            input-field
+            ${Icon ? 'pl-12' : ''}
+            ${isPassword ? 'pr-12' : ''}
             ${error 
-              ? 'border-red-500/50 focus:border-red-500/50' 
-              : isFocused 
-                ? 'border-violet-500/50 bg-white/[0.08]' 
-                : 'hover:border-white/20'
+              ? 'border-#C0504D focus:border-#C0504D focus:shadow-[0_0_0_3px_rgb(192,80,77,0.1)]' 
+              : 'focus:border-brand-forest focus:shadow-[0_0_0_3px_rgb(45,73,59,0.1)]'
             }
             ${className}
           `}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
           {...props}
         />
         {isPassword && (
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/50 transition-colors"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-forest transition-colors"
           >
             {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -65,7 +56,7 @@ const Input = forwardRef(({
         <motion.p 
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-2 text-sm text-red-400"
+          className="mt-2 text-sm text-[#C0504D]"
         >
           {error}
         </motion.p>

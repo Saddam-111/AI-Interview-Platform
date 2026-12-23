@@ -19,10 +19,9 @@ const ProtectedRoute = ({ children }) => {
   
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#030303]">
+      <div className="min-h-screen flex items-center justify-center bg-brand-cream">
         <div className="text-center">
-          <div className="w-16 h-16 border-2 border-violet-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-white/60">Loading...</p>
+          <div className="w-12 h-12 border-2 border-brand-forest border-t-transparent rounded-full animate-spin"></div>
         </div>
       </div>
     );
@@ -36,8 +35,10 @@ const AuthRoute = ({ children }) => {
   
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#030303]">
-        <div className="w-16 h-16 border-2 border-violet-500 border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen flex items-center justify-center bg-brand-cream">
+        <div className="text-center">
+          <div className="w-12 h-12 border-2 border-brand-forest border-t-transparent rounded-full animate-spin"></div>
+        </div>
       </div>
     );
   }

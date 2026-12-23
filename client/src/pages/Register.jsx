@@ -71,48 +71,28 @@ const Register = () => {
   ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#030303] py-12">
-      {/* Background Effects */}
-      <div className="absolute inset-0 pointer-events-none">
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          className="orb w-[500px] h-[500px] bg-violet-500/20 blur-[100px] absolute top-1/4 -left-1/4"
-        />
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="orb w-[400px] h-[400px] bg-cyan-500/15 blur-[80px] absolute bottom-1/4 right-1/4"
-        />
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="orb w-[350px] h-[350px] bg-violet-500/10 blur-[60px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-        />
-      </div>
-
+    <div className="min-h-screen bg-brand-cream flex items-center justify-center px-6 py-12">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative w-full max-w-md px-6"
+        className="relative w-full max-w-md"
       >
-        {/* Logo */}
+        {/* Brand */}
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1, duration: 0.5 }}
           className="text-center mb-8"
         >
-          <Link to="/" className="inline-flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 to-cyan-500" />
-            <span className="font-serif text-2xl text-white">Synapse</span>
+          <Link to="/" className="inline-flex items-center gap-2 mb-6">
+            <div className="w-10 h-10 rounded-lg bg-brand-forest flex items-center justify-center text-white font-bold text-lg">
+              S
+            </div>
+            <span className="font-semibold text-brand-deep-green tracking-tight">InterviewAI</span>
           </Link>
-          <h1 className="font-serif text-4xl text-white mb-2">Create Account</h1>
-          <p className="text-white/40 text-sm">Start your interview preparation journey</p>
+          <h1 className="font-serif text-3xl text-brand-deep-green mb-2">Create account</h1>
+          <p className="text-brand-secondary text-sm">Start your interview preparation journey</p>
         </motion.div>
 
         {/* Register Card */}
@@ -120,106 +100,101 @@ const Register = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="glass rounded-3xl p-8"
+          className="rounded-xl border border-brand-soft-border bg-brand-white p-8 shadow-sm"
         >
           {error && (
             <motion.div 
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-xl mb-6 text-sm"
+              className="flex items-center gap-3 px-4 py-3 rounded-md bg-[#F3E7E5] border border-[#E3CFC7] text-[#C0504D] text-sm mb-6"
             >
+              <span className="w-5 h-5 rounded-full bg-[#C0504D]/10 flex items-center justify-center text-[10px]">!</span>
               {error}
             </motion.div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs uppercase tracking-widest text-white/40 mb-3">
-                Full Name
-              </label>
-              <input
+              <label className="label">Full Name</label>
+              <Input
                 type="text"
                 name="name"
+                icon={User}
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="John Doe"
                 required
-                className="w-full px-4 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
+                autoComplete="name"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-widest text-white/40 mb-3">
-                Email
-              </label>
-              <input
+              <label className="label">Email</label>
+              <Input
                 type="email"
                 name="email"
+                icon={Mail}
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="you@example.com"
                 required
-                className="w-full px-4 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
+                autoComplete="email"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-widest text-white/40 mb-3">
-                Password
-              </label>
-              <input
+              <label className="label">Password</label>
+              <Input
                 type="password"
                 name="password"
+                icon={Lock}
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="••••••••"
                 required
-                className="w-full px-4 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
+                autoComplete="new-password"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-widest text-white/40 mb-3">
-                Confirm Password
-              </label>
-              <input
+              <label className="label">Confirm Password</label>
+              <Input
                 type="password"
                 name="confirmPassword"
+                icon={Lock}
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 placeholder="••••••••"
                 required
-                className="w-full px-4 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
+                autoComplete="new-password"
               />
             </div>
 
             {/* Role Selection */}
             <div>
-              <label className="block text-xs uppercase tracking-widest text-white/40 mb-3">
-                I am a
-              </label>
+              <label className="label">I am a</label>
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, role: 'cse' })}
-                  className={`py-4 rounded-xl border-2 transition-all duration-300 ${
+                  className={`py-3 rounded-md border text-sm font-medium transition-base ${
                     formData.role === 'cse'
-                      ? 'border-violet-500 bg-violet-500/10'
-                      : 'border-white/10 hover:border-white/20'
+                      ? 'border-brand-forest bg-brand-forest text-white'
+                      : 'border-brand-soft-border text-brand-secondary hover:bg-brand-offwhite'
                   }`}
                 >
-                  <span className="text-white font-medium">CSE/IT</span>
+                  CSE/IT
                 </button>
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, role: 'non-cse' })}
-                  className={`py-4 rounded-xl border-2 transition-all duration-300 ${
+                  className={`py-3 rounded-md border text-sm font-medium transition-base ${
                     formData.role === 'non-cse'
-                      ? 'border-violet-500 bg-violet-500/10'
-                      : 'border-white/10 hover:border-white/20'
+                      ? 'border-brand-forest bg-brand-forest text-white'
+                      : 'border-brand-soft-border text-brand-secondary hover:bg-brand-offwhite'
                   }`}
                 >
-                  <span className="text-white font-medium">Non-CSE</span>
+                  Non-CSE
                 </button>
               </div>
             </div>
@@ -229,19 +204,18 @@ const Register = () => {
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
+                className="mt-4"
               >
-                <label className="block text-xs uppercase tracking-widest text-white/40 mb-3">
-                  Stream
-                </label>
+                <label className="label">Stream</label>
                 <select
                   name="stream"
                   value={formData.stream}
                   onChange={handleChange}
-                  className="w-full px-4 py-4 rounded-xl bg-white/5 border border-white/10 text-white focus:border-violet-500/50 focus:outline-none transition-colors"
+                  className="input-field"
                 >
-                  <option value="" className="bg-[#030303]">Select your stream</option>
+                  <option value="" className="text-brand-muted">Select your stream</option>
                   {streams.map((stream) => (
-                    <option key={stream.value} value={stream.value} className="bg-[#030303]">
+                    <option key={stream.value} value={stream.value} className="text-brand-primary">
                       {stream.label}
                     </option>
                   ))}
@@ -249,28 +223,30 @@ const Register = () => {
               </motion.div>
             )}
 
-            <button
+            <Button
               type="submit"
               disabled={loading}
-              className="w-full mt-4 py-4 rounded-xl bg-white text-black font-medium hover:bg-white/90 transition-colors flex items-center justify-center gap-3 disabled:opacity-50"
+              variant="primary"
+              size="lg"
+              fullWidth
             >
               {loading ? (
-                <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
               ) : (
                 <>
                   <span>Create Account</span>
                   <ArrowRight className="w-5 h-5" />
                 </>
               )}
-            </button>
+            </Button>
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-white/40">
+            <p className="text-brand-secondary text-sm">
               Already have an account?{' '}
               <Link 
                 to="/login" 
-                className="text-white/60 hover:text-white transition-colors"
+                className="text-brand-forest font-medium hover:text-brand-deep-green transition-colors"
               >
                 Sign In
               </Link>
@@ -278,9 +254,8 @@ const Register = () => {
           </div>
         </motion.div>
 
-        {/* Footer */}
-        <p className="text-center text-sm text-white/20 mt-8">
-          © 2024 Synapse. All rights reserved.
+        <p className="text-center text-sm text-brand-muted mt-10">
+          © 2025 InterviewAI. All rights reserved.
         </p>
       </motion.div>
     </div>

@@ -9,6 +9,7 @@ import {
 import { reportAPI } from '../utils/api';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
+import Badge from '../components/ui/Badge';
 
 const ReportPage = () => {
   const { id } = useParams();
@@ -36,9 +37,9 @@ const ReportPage = () => {
   };
 
   const getScoreColor = (score) => {
-    if (score >= 80) return 'from-emerald-500 to-green-500';
-    if (score >= 60) return 'from-yellow-500 to-orange-500';
-    return 'from-red-500 to-rose-500';
+    if (score >= 80) return { bg: 'brand-forest', text: 'text-brand-deep-green', bar: 'bg-brand-forest' };
+    if (score >= 60) return { bg: 'brand-light-green', text: 'text-brand-deep-green', bar: 'bg-brand-forest' };
+    return { bg: '#F3E7E5', text: 'text-[#C0504D]', bar: 'bg-[#C0504D]' };
   };
 
   const getScoreLabel = (score) => {
@@ -64,7 +65,7 @@ const ReportPage = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-12 h-12 border-2 border-violet-500 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-2 border-brand-forest border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -73,17 +74,19 @@ const ReportPage = () => {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <p className="text-white/40 mb-4">Report not found</p>
-          <button
+          <p className="text-brand-secondary text-sm mb-4">Report not found</p>
+          <Button 
             onClick={() => navigate('/dashboard')}
-            className="px-6 py-3 rounded-xl bg-white text-black font-medium hover:bg-white/90"
+            variant="outline"
           >
             Go to Dashboard
-          </button>
+          </Button>
         </div>
       </div>
     );
   }
+
+  const scoreStyle = getScoreColor(report.overallScore);
 
   return (
     <motion.div 
@@ -96,22 +99,21 @@ const ReportPage = () => {
       <motion.div variants={itemVariants}>
         <button 
           onClick={() => navigate('/dashboard')}
-          className="flex items-center gap-2 text-white/50 hover:text-white transition-colors"
+          className="flex items-center gap-2 text-sm font-medium text-brand-secondary hover:text-brand-forest transition-colors"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ArrowLeft className="w-4 h-4" />
           <span>Back to Dashboard</span>
         </button>
       </motion.div>
 
       {/* Main Score Card */}
       <motion.div variants={itemVariants}>
-        <Card className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-500/10 to-cyan-500/10" />
+        <Card className="relative overflow-hidden" padding="lg">
           <div className="relative">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-6">
               <div>
-                <h1 className="font-serif text-3xl text-white">Interview Report</h1>
-                <p className="text-white/40 mt-1">
+                <h1 className="font-serif text-3xl text-brand-deep-green">Interview Report</h1>
+                <p className="text-brand-secondary mt-1 text-sm">
                   {new Date(report.generatedAt).toLocaleDateString('en-US', {
                     weekday: 'long',
                     year: 'numeric',
@@ -124,52 +126,56 @@ const ReportPage = () => {
                 <motion.div 
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className={`inline-flex items-center justify-center w-28 h-28 rounded-3xl bg-gradient-to-br ${getScoreColor(report.overallScore)} mb-3 violet-glow`}
+                  className={`inline-flex items-center justify-center w-24 h-24 rounded-2xl ${scoreStyle.bg} text-white mb-3 shadow-sm`}
                 >
-                  <span className="text-4xl font-serif text-white">{Math.round(report.overallScore)}</span>
+                  <span className="text-4xl font-serif">{Math.round(report.overallScore)}</span>
                 </motion.div>
-                <div className={`px-4 py-1.5 rounded-full text-sm font-medium bg-white/10 text-white`}>
+                <Badge variant={scoreStyle.bg === 'brand-forest' ? 'forest' : scoreStyle.bg === 'brand-light-green' ? 'light' : 'coral'} size="sm">
                   {getScoreLabel(report.overallScore)}
-                </div>
+                </Badge>
               </div>
             </div>
 
             {/* Progress Bar */}
-            <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+            <div className="w-full h-1.5 rounded-full bg-brand-light-green overflow-hidden mb-2">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${report.overallScore}%` }}
                 transition={{ duration: 1, delay: 0.3 }}
-                className={`h-full bg-gradient-to-r ${getScoreColor(report.overallScore)}`}
+                className="h-full rounded-full bg-brand-forest"
               />
+            </div>
+            <div className="flex justify-between text-xs text-brand-muted">
+              <span>Overall Score</span>
+              <span>{Math.round(report.overallScore)}%</span>
             </div>
           </div>
         </Card>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Round Breakdown */}
-        <motion.div variants={itemVariants} className="lg:col-span-2">
-          <Card>
-            <h2 className="font-serif text-xl text-white mb-6 flex items-center gap-3">
-              <Target className="w-5 h-5 text-violet-400" />
-              Round Breakdown
-            </h2>
+        <motion.div variants={itemVariants} className="lg:col-span-8">
+          <Card padding="md">
+            <div className="flex items-center gap-2 mb-6">
+              <Target className="w-5 h-5 text-brand-coral" />
+              <h2 className="font-serif text-xl text-brand-deep-green">Round Breakdown</h2>
+            </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Assessment */}
               <motion.div 
                 whileHover={{ scale: 1.02 }}
-                className="p-5 rounded-2xl bg-white/[0.02] border border-white/5"
+                className="p-4 rounded-xl border border-brand-soft-border bg-brand-offwhite"
               >
                 <div className="flex justify-between items-center mb-3">
-                  <span className="font-medium text-white">Assessment</span>
-                  <span className="text-2xl font-serif text-white">{Math.round(report.roundBreakdown.assessment?.score || 0)}%</span>
+                  <span className="font-medium text-brand-deep-green text-sm">Assessment</span>
+                  <span className="text-2xl font-serif text-brand-deep-green">{Math.round(report.roundBreakdown.assessment?.score || 0)}%</span>
                 </div>
-                <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-2">
-                  <div className="h-full bg-violet-500" style={{ width: `${report.roundBreakdown.assessment?.score || 0}%` }} />
+                <div className="w-full h-1.5 rounded-full bg-brand-light-green overflow-hidden mb-2">
+                  <div className="h-full rounded-full bg-brand-forest" style={{ width: `${report.roundBreakdown.assessment?.score || 0}%` }} />
                 </div>
-                <p className="text-sm text-white/40">
+                <p className="text-xs text-brand-muted">
                   {report.roundBreakdown.assessment?.correctAnswers || 0}/15 correct
                 </p>
               </motion.div>
@@ -177,20 +183,20 @@ const ReportPage = () => {
               {/* Coding/Core */}
               <motion.div 
                 whileHover={{ scale: 1.02 }}
-                className="p-5 rounded-2xl bg-white/[0.02] border border-white/5"
+                className="p-4 rounded-xl border border-brand-soft-border bg-brand-offwhite"
               >
                 <div className="flex justify-between items-center mb-3">
-                  <span className="font-medium text-white">
+                  <span className="font-medium text-brand-deep-green text-sm">
                     {report.roundBreakdown.coding ? 'Coding' : 'Core'}
                   </span>
-                  <span className="text-2xl font-serif text-white">
+                  <span className="text-2xl font-serif text-brand-deep-green">
                     {Math.round((report.roundBreakdown.coding?.score || report.roundBreakdown.core?.score || 0))}%
                   </span>
                 </div>
-                <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-2">
-                  <div className="h-full bg-cyan-500" style={{ width: `${report.roundBreakdown.coding?.score || report.roundBreakdown.core?.score || 0}%` }} />
+                <div className="w-full h-1.5 rounded-full bg-brand-light-green overflow-hidden mb-2">
+                  <div className="h-full rounded-full bg-brand-forest" style={{ width: `${report.roundBreakdown.coding?.score || report.roundBreakdown.core?.score || 0}%` }} />
                 </div>
-                <p className="text-sm text-white/40">
+                <p className="text-xs text-brand-muted">
                   {report.roundBreakdown.coding?.solved || report.roundBreakdown.core?.totalQuestions || 0} questions
                 </p>
               </motion.div>
@@ -198,16 +204,16 @@ const ReportPage = () => {
               {/* HR Round */}
               <motion.div 
                 whileHover={{ scale: 1.02 }}
-                className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 md:col-span-2"
+                className="p-4 rounded-xl border border-brand-soft-border bg-brand-offwhite md:col-span-2"
               >
                 <div className="flex justify-between items-center mb-3">
-                  <span className="font-medium text-white">HR Round</span>
-                  <span className="text-2xl font-serif text-white">{Math.round(report.roundBreakdown.hr?.score || 0)}%</span>
+                  <span className="font-medium text-brand-deep-green text-sm">HR Round</span>
+                  <span className="text-2xl font-serif text-brand-deep-green">{Math.round(report.roundBreakdown.hr?.score || 0)}%</span>
                 </div>
-                <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-2">
-                  <div className="h-full bg-emerald-500" style={{ width: `${report.roundBreakdown.hr?.score || 0}%` }} />
+                <div className="w-full h-1.5 rounded-full bg-brand-light-green overflow-hidden mb-2">
+                  <div className="h-full rounded-full bg-brand-forest" style={{ width: `${report.roundBreakdown.hr?.score || 0}%` }} />
                 </div>
-                <p className="text-sm text-white/40">
+                <p className="text-xs text-brand-muted">
                   Confidence: {Math.round(report.roundBreakdown.hr?.confidence || 0)}%
                 </p>
               </motion.div>
@@ -216,25 +222,25 @@ const ReportPage = () => {
         </motion.div>
 
         {/* Sidebar Stats */}
-        <div className="space-y-4">
+        <div className="space-y-4 lg:col-span-4">
           <motion.div variants={itemVariants}>
-            <Card>
-              <h3 className="font-medium text-white mb-4 flex items-center gap-3">
-                <Clock className="w-5 h-5 text-violet-400" />
+            <Card padding="md">
+              <h3 className="font-medium text-brand-deep-green mb-4 flex items-center gap-2">
+                <Clock className="w-4 h-4 text-brand-coral" />
                 Stats
               </h3>
               <div className="space-y-3">
-                <div className="flex justify-between items-center p-3 rounded-xl bg-white/[0.02]">
-                  <span className="text-white/50">Time</span>
-                  <span className="font-medium text-white">
+                <div className="flex justify-between items-center p-3 rounded-md border border-brand-soft-border bg-brand-offwhite">
+                  <span className="text-brand-secondary text-sm">Time</span>
+                  <span className="font-medium text-brand-deep-green text-sm">
                     {Math.floor((report.timeOnPlatform || 0) / 60)}m {(report.timeOnPlatform || 0) % 60}s
                   </span>
                 </div>
-                <div className="flex justify-between items-center p-3 rounded-xl bg-white/[0.02]">
-                  <span className="text-white/50">Integrity</span>
-                  <span className={`font-medium ${
-                    report.cheatingProbability < 30 ? 'text-emerald-400' :
-                    report.cheatingProbability < 60 ? 'text-yellow-400' : 'text-red-400'
+                <div className="flex justify-between items-center p-3 rounded-md border border-brand-soft-border bg-brand-offwhite">
+                  <span className="text-brand-secondary text-sm">Integrity</span>
+                  <span className={`font-medium text-sm ${
+                    report.cheatingProbability < 30 ? 'text-brand-forest' :
+                    report.cheatingProbability < 60 ? 'text-brand-muted' : 'text-[#C0504D]'
                   }`}>
                     {(100 - (report.cheatingProbability || 0))}%
                   </span>
@@ -245,9 +251,9 @@ const ReportPage = () => {
 
           {/* Behavioral */}
           <motion.div variants={itemVariants}>
-            <Card>
-              <h3 className="font-medium text-white mb-4 flex items-center gap-3">
-                <Eye className="w-5 h-5 text-cyan-400" />
+            <Card padding="md">
+              <h3 className="font-medium text-brand-deep-green mb-4 flex items-center gap-2">
+                <Eye className="w-4 h-4 text-brand-coral" />
                 Analysis
               </h3>
               <div className="space-y-4">
@@ -258,15 +264,15 @@ const ReportPage = () => {
                 ].map((item) => (
                   <div key={item.label}>
                     <div className="flex justify-between mb-2">
-                      <span className="text-sm text-white/50">{item.label}</span>
-                      <span className="text-sm font-medium text-white">{item.value}%</span>
+                      <span className="text-sm text-brand-secondary">{item.label}</span>
+                      <span className="text-sm font-medium text-brand-deep-green">{item.value}%</span>
                     </div>
-                    <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 rounded-full bg-brand-light-green overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${item.value}%` }}
                         transition={{ duration: 0.5, delay: 0.5 }}
-                        className="h-full bg-gradient-to-r from-violet-500 to-cyan-500"
+                        className="h-full rounded-full bg-brand-forest"
                       />
                     </div>
                   </div>
@@ -280,9 +286,9 @@ const ReportPage = () => {
       {/* Strengths & Weak Areas */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <motion.div variants={itemVariants}>
-          <Card className="h-full">
-            <h2 className="font-serif text-lg text-white mb-4 flex items-center gap-3">
-              <Award className="w-5 h-5 text-emerald-400" />
+          <Card className="h-full" padding="md">
+            <h2 className="font-serif text-lg text-brand-deep-green mb-4 flex items-center gap-2">
+              <Award className="w-4 h-4 text-brand-forest" />
               Strengths
             </h2>
             <div className="space-y-3">
@@ -293,25 +299,25 @@ const ReportPage = () => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-emerald-500/5"
+                    className="flex items-center gap-3 p-3 rounded-md border border-brand-forest/20 bg-brand-forest/5"
                   >
-                    <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                    <div className="w-5 h-5 rounded-full bg-brand-forest/20 flex items-center justify-center">
+                      <CheckCircle2 className="w-3 h-3 text-brand-forest" />
                     </div>
-                    <span className="text-white/70 text-sm">{strength}</span>
+                    <span className="text-brand-secondary text-sm">{strength}</span>
                   </motion.div>
                 ))
               ) : (
-                <p className="text-white/30 text-center py-4">No strengths identified</p>
+                <p className="text-brand-muted text-center py-4 text-sm">No strengths identified</p>
               )}
             </div>
           </Card>
         </motion.div>
 
         <motion.div variants={itemVariants}>
-          <Card className="h-full">
-            <h2 className="font-serif text-lg text-white mb-4 flex items-center gap-3">
-              <AlertTriangle className="w-5 h-5 text-yellow-400" />
+          <Card className="h-full" padding="md">
+            <h2 className="font-serif text-lg text-brand-deep-green mb-4 flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-[#C0504D]" />
               Areas to Improve
             </h2>
             <div className="space-y-3">
@@ -322,16 +328,16 @@ const ReportPage = () => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-yellow-500/5"
+                    className="flex items-center gap-3 p-3 rounded-md border border-[#E3CFC7] bg-[#F3E7E5]"
                   >
-                    <div className="w-5 h-5 rounded-full bg-yellow-500/20 flex items-center justify-center">
-                      <AlertTriangle className="w-3 h-3 text-yellow-400" />
+                    <div className="w-5 h-5 rounded-full bg-[#C0504D]/20 flex items-center justify-center">
+                      <AlertTriangle className="w-3 h-3 text-[#C0504D]" />
                     </div>
-                    <span className="text-white/70 text-sm">{area}</span>
+                    <span className="text-brand-secondary text-sm">{area}</span>
                   </motion.div>
                 ))
               ) : (
-                <p className="text-white/30 text-center py-4">No weak areas identified</p>
+                <p className="text-brand-muted text-center py-4 text-sm">No weak areas identified</p>
               )}
             </div>
           </Card>
@@ -340,9 +346,9 @@ const ReportPage = () => {
 
       {/* Suggestions */}
       <motion.div variants={itemVariants}>
-        <Card>
-          <h2 className="font-serif text-lg text-white mb-4 flex items-center gap-3">
-            <TrendingUp className="w-5 h-5 text-cyan-400" />
+        <Card padding="md">
+          <h2 className="font-serif text-lg text-brand-deep-green mb-4 flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-brand-coral" />
             Suggestions
           </h2>
           <div className="space-y-3">
@@ -353,16 +359,16 @@ const ReportPage = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02]"
+                  className="flex items-start gap-3 p-4 rounded-md border border-brand-soft-border bg-brand-offwhite"
                 >
-                  <div className="w-5 h-5 rounded-full bg-violet-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <span className="text-white text-xs">→</span>
+                  <div className="w-5 h-5 rounded-full bg-brand-forest/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="text-white text-[10px] font-bold">→</span>
                   </div>
-                  <span className="text-white/70 text-sm">{suggestion}</span>
+                  <span className="text-brand-secondary text-sm">{suggestion}</span>
                 </motion.div>
               ))
             ) : (
-              <p className="text-white/30 text-center py-4">No suggestions available</p>
+              <p className="text-brand-muted text-center py-4 text-sm">No suggestions available</p>
             )}
           </div>
         </Card>
@@ -371,28 +377,28 @@ const ReportPage = () => {
       {/* Learning Path */}
       {report.aiRecommendations?.learningPath?.length > 0 && (
         <motion.div variants={itemVariants}>
-          <Card className="bg-gradient-to-br from-violet-500/20 to-cyan-500/20 border-violet-500/20">
-            <h2 className="font-serif text-lg text-white mb-4 flex items-center gap-3">
-              <BookOpen className="w-5 h-5 text-white" />
+          <Card className="border-brand-forest/20 bg-brand-white" padding="md">
+            <h2 className="font-serif text-lg text-brand-deep-green mb-4 flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-brand-forest" />
               Learning Path
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {report.aiRecommendations.learningPath.map((item, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-white/5 rounded-xl p-4"
+                  className="bg-brand-offwhite rounded-xl p-4 border border-brand-soft-border"
                 >
-                  <div className={`inline-block px-3 py-1 rounded-full text-xs font-medium mb-3 ${
-                    item.priority === 'high' ? 'bg-red-500/20 text-red-400' :
-                    item.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-400' : 'bg-emerald-500/20 text-emerald-400'
+                  <div className={`inline-block px-3 py-1 rounded-full text-[10px] font-semibold mb-3 ${
+                    item.priority === 'high' ? 'border-[#E3CFC7] bg-[#F3E7E5] text-[#C0504D]' :
+                    item.priority === 'medium' ? 'border-brand-soft-border bg-brand-offwhite text-brand-muted' : 'border-brand-forest/20 bg-brand-forest/5 text-brand-forest'
                   }`}>
                     {item.priority}
                   </div>
-                  <h3 className="font-medium text-white mb-2">{item.topic}</h3>
-                  <ul className="text-sm text-white/50 space-y-1">
+                  <h3 className="font-medium text-brand-deep-green mb-2">{item.topic}</h3>
+                  <ul className="text-sm text-brand-secondary space-y-1">
                     {item.resources?.map((r, j) => (
                       <li key={j} className="flex items-center gap-1">
                         <span>•</span> {r}
@@ -407,21 +413,25 @@ const ReportPage = () => {
       )}
 
       {/* Action Buttons */}
-      <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
-        <button 
+      <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-3">
+        <Button 
           onClick={() => navigate('/home')}
-          className="flex-1 py-4 rounded-xl bg-white text-black font-medium hover:bg-white/90 transition-colors flex items-center justify-center gap-2"
+          variant="primary"
+          size="sm"
+          icon={PlayCircle}
+          fullWidth
         >
-          <PlayCircle className="w-5 h-5" />
-          <span>Start New Interview</span>
-        </button>
-        <button 
+          Start New Interview
+        </Button>
+        <Button 
           onClick={() => navigate('/ai-chat')}
-          className="flex-1 py-4 rounded-xl border border-white/10 text-white hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
+          variant="outline"
+          size="sm"
+          icon={MessageCircle}
+          fullWidth
         >
-          <MessageCircle className="w-5 h-5" />
-          <span>Chat with AI Coach</span>
-        </button>
+          Chat with AI Coach
+        </Button>
       </motion.div>
     </motion.div>
   );

@@ -35,7 +35,7 @@ const Select = forwardRef(({
   return (
     <div className={`w-full ${className}`}>
       {label && (
-        <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">
+        <label className="label">
           {label}
         </label>
       )}
@@ -46,25 +46,25 @@ const Select = forwardRef(({
           onClick={() => !disabled && setIsOpen(!isOpen)}
           disabled={disabled}
           className={`
-            w-full px-4 py-3 pr-12 rounded-xl border-2 bg-white dark:bg-slate-800 text-left
-            transition-all duration-200 flex items-center justify-between
+            w-full px-4 pr-12 py-3 rounded-md border-2 text-left bg-white text-brand-primary
+            transition-base flex items-center justify-between
             ${error 
-              ? 'border-red-500 focus:border-red-500 focus:ring-4 focus:ring-red-500/20' 
+              ? 'border-[#C0504D] focus:border-[#C0504D] focus:ring-4 focus:ring-[#C0504D]/10' 
               : isOpen 
-                ? 'border-blue-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20' 
-                : 'border-gray-200 dark:border-slate-600 hover:border-gray-300 dark:hover:border-slate-500'
+                ? 'border-brand-forest focus:border-brand-forest focus:ring-4 focus:ring-brand-forest/10' 
+                : 'border-brand-soft-border hover:border-brand-muted'
             }
             ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
           `}
         >
-          <span className={selectedOption ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-slate-500'}>
+          <span className={selectedOption ? 'text-brand-primary' : 'text-brand-muted'}>
             {selectedOption?.label || placeholder}
           </span>
           <motion.div
             animate={{ rotate: isOpen ? 180 : 0 }}
             transition={{ duration: 0.2 }}
           >
-            <ChevronDown className="w-5 h-5 text-gray-400" />
+            <ChevronDown className="w-5 h-5 text-brand-muted" />
           </motion.div>
         </button>
 
@@ -75,7 +75,7 @@ const Select = forwardRef(({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               transition={{ duration: 0.15 }}
-              className="absolute z-50 w-full mt-2 py-2 bg-white dark:bg-slate-800 rounded-xl border-2 border-gray-200 dark:border-slate-600 shadow-lg max-h-60 overflow-auto"
+              className="absolute z-50 w-full mt-2 py-2 rounded-md border border-brand-soft-border bg-white shadow-lg max-h-60 overflow-y-auto"
             >
               {options.map((option, index) => (
                 <motion.button
@@ -86,17 +86,16 @@ const Select = forwardRef(({
                   transition={{ delay: index * 0.03 }}
                   onClick={() => handleSelect(option.value)}
                   className={`
-                    w-full px-4 py-3 text-left flex items-center justify-between
-                    transition-colors duration-150
+                    w-full px-4 py-3 text-left text-sm transition-colors duration-150
                     ${value === option.value 
-                      ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' 
-                      : 'text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700/50'
+                      ? 'bg-brand-forest/10 text-brand-forest' 
+                      : 'text-brand-secondary hover:bg-brand-offwhite'
                     }
                   `}
                 >
                   <span>{option.label}</span>
                   {value === option.value && (
-                    <Check className="w-4 h-4 text-blue-500" />
+                    <Check className="w-4 h-4 text-brand-forest" />
                   )}
                 </motion.button>
               ))}
@@ -108,7 +107,7 @@ const Select = forwardRef(({
         <motion.p 
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-2 text-sm text-red-500"
+          className="mt-2 text-sm text-[#C0504D]"
         >
           {error}
         </motion.p>

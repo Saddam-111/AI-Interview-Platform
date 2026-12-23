@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { interviewAPI, reportAPI } from '../utils/api';
 import Card from '../components/ui/Card';
+import Button from '../components/ui/Button';
 
 const Interview = () => {
   const { id } = useParams();
@@ -146,12 +147,19 @@ const Interview = () => {
 
   const getRoundColor = (round) => {
     switch (round) {
-      case 'assessment': return 'from-violet-500 to-cyan-500';
-      case 'coding': return 'from-emerald-500 to-green-500';
-      case 'core': return 'from-orange-500 to-red-500';
-      case 'hr': return 'from-purple-500 to-pink-500';
-      default: return 'from-white/20 to-white/10';
+      case 'assessment': return 'forest';
+      case 'coding': return 'forest';
+      case 'core': return 'coral';
+      case 'hr': return 'coral';
+      default: return 'muted';
     }
+  };
+
+  const roundLabels = {
+    assessment: 'Assessment Round',
+    coding: 'Coding Round',
+    core: 'Core Round',
+    hr: 'HR Round',
   };
 
   const renderAssessment = () => {
@@ -165,14 +173,16 @@ const Interview = () => {
         className="space-y-6"
       >
         <div className="flex justify-between items-center">
-          <span className="text-white/40">Question {currentQuestion + 1} of {questions.length}</span>
-          <div className={`px-4 py-2 rounded-xl bg-gradient-to-r ${getRoundColor('assessment')} text-white font-medium`}>
+          <span className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
+            Question {currentQuestion + 1} of {questions.length}
+          </span>
+          <div className={`px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-forest/10 text-brand-deep-green border border-brand-forest/20`}>
             Assessment Round
           </div>
         </div>
 
-        <Card className="p-8">
-          <h3 className="font-serif text-xl text-white mb-8">{q?.question}</h3>
+        <Card padding="lg">
+          <h3 className="font-serif text-xl text-brand-deep-green mb-8">{q?.question}</h3>
           
           <div className="space-y-3">
             {q?.options?.map((opt, i) => (
@@ -182,45 +192,45 @@ const Interview = () => {
                 whileTap={{ scale: 0.99 }}
                 onClick={() => handleAnswer(opt)}
                 disabled={submitting}
-                className={`w-full p-4 text-left rounded-xl border-2 transition-all duration-300 ${
+                className={`w-full p-4 text-left rounded-md border transition-base text-left ${
                   answers[currentQuestion] === opt
-                    ? 'border-violet-500 bg-violet-500/10'
-                    : 'border-white/10 hover:border-white/30 hover:bg-white/[0.02]'
+                    ? 'border-brand-forest bg-brand-forest/5 text-brand-deep-green'
+                    : 'border-brand-soft-border text-brand-secondary hover:border-brand-muted hover:bg-brand-offwhite'
                 }`}
               >
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/10 mr-3 text-sm font-medium">
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-soft-border text-xs font-bold text-brand-deep-green mr-3">
                   {String.fromCharCode(65 + i)}
                 </span>
-                <span className="text-white/80">{opt}</span>
+                <span className="text-brand-primary">{opt}</span>
               </motion.button>
             ))}
           </div>
         </Card>
 
-        <div className="flex gap-4">
+        <div className="flex gap-3">
           {currentQuestion > 0 && (
-            <button
+            <Button
               onClick={() => setCurrentQuestion(currentQuestion - 1)}
-              className="py-3 px-6 rounded-xl border border-white/10 text-white hover:bg-white/5 transition-colors flex items-center gap-2"
+              variant="outline"
+              icon={ArrowLeft}
+              size="sm"
             >
-              <ArrowLeft className="w-5 h-5" />
               Previous
-            </button>
+            </Button>
           )}
-          <button
+          <Button
             onClick={() => handleAnswer(answers[currentQuestion] || q?.options?.[0])}
             disabled={submitting || !answers[currentQuestion]}
-            className="flex-1 py-3 rounded-xl bg-white text-black font-medium hover:bg-white/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            variant="primary"
+            size="sm"
+            icon={Send}
           >
             {submitting ? (
-              <Loader2 className="w-5 h-5 animate-spin" />
+              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
             ) : (
-              <>
-                <Send className="w-5 h-5" />
-                Submit Answer
-              </>
+              <span>Submit Answer</span>
             )}
-          </button>
+          </Button>
         </div>
       </motion.div>
     );
@@ -238,55 +248,56 @@ const Interview = () => {
         className="space-y-6"
       >
         <div className="flex justify-between items-center">
-          <span className="text-white/40">Problem {currentQuestion + 1} of {questions.length}</span>
-          <div className={`px-4 py-2 rounded-xl bg-gradient-to-r ${getRoundColor('coding')} text-white font-medium`}>
+          <span className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
+            Problem {currentQuestion + 1} of {questions.length}
+          </span>
+          <div className={`px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-forest/10 text-brand-deep-green border border-brand-forest/20`}>
             Coding Round
           </div>
         </div>
 
-        <Card className="p-8">
-          <h3 className="font-serif text-xl text-white mb-6">{q?.question}</h3>
+        <Card padding="lg">
+          <h3 className="font-serif text-xl text-brand-deep-green mb-6">{q?.question}</h3>
           
           <div className="mb-6">
-            <label className="block text-xs uppercase tracking-widest text-white/40 mb-3">Language</label>
+            <label className="label">Language</label>
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-violet-500/50 focus:outline-none transition-colors"
+              className="input-field"
             >
-              <option value="javascript" className="bg-[#030303]">JavaScript</option>
-              <option value="python" className="bg-[#030303]">Python</option>
-              <option value="java" className="bg-[#030303]">Java</option>
-              <option value="cpp" className="bg-[#030303]">C++</option>
-              <option value="c" className="bg-[#030303]">C</option>
+              <option value="javascript" className="text-brand-primary">JavaScript</option>
+              <option value="python" className="text-brand-primary">Python</option>
+              <option value="java" className="text-brand-primary">Java</option>
+              <option value="cpp" className="text-brand-primary">C++</option>
+              <option value="c" className="text-brand-primary">C</option>
             </select>
           </div>
 
           <div className="mb-6">
-            <label className="block text-xs uppercase tracking-widest text-white/40 mb-3">Your Solution</label>
+            <label className="label">Your Solution</label>
             <textarea
               value={code}
               onChange={(e) => setCode(e.target.value)}
               rows={15}
-              className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white font-mono text-sm placeholder-white/20"
+              className="w-full px-4 py-3 rounded-md border border-brand-soft-border bg-brand-white text-brand-primary font-mono text-sm placeholder-brand-muted focus:border-brand-forest focus:outline-none transition-base resize-none"
               placeholder="// Write your code here..."
             />
           </div>
 
-          <button
+          <Button
             onClick={() => { handleAnswer({ code, language, output: '' }); setCode(''); }}
             disabled={submitting || !code}
-            className="w-full py-3 rounded-xl bg-emerald-500 text-white font-medium hover:bg-emerald-600 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            variant="primary"
+            size="sm"
+            icon={Send}
           >
             {submitting ? (
-              <Loader2 className="w-5 h-5 animate-spin" />
+              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
             ) : (
-              <>
-                <Send className="w-5 h-5" />
-                Submit Solution
-              </>
+              <span>Submit Solution</span>
             )}
-          </button>
+          </Button>
         </Card>
       </motion.div>
     );
@@ -305,47 +316,48 @@ const Interview = () => {
         className="space-y-6"
       >
         <div className="flex justify-between items-center">
-          <span className="text-white/40">Question {currentQuestion + 1} of {questions.length}</span>
-          <div className={`px-4 py-2 rounded-xl bg-gradient-to-r ${getRoundColor(round)} text-white font-medium`}>
-            {round === 'core' ? 'Core Round' : 'HR Round'}
+          <span className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
+            Question {currentQuestion + 1} of {questions.length}
+          </span>
+          <div className={`px-3 py-1.5 rounded-md text-xs font-semibold ${getRoundColor(round) === 'forest' ? 'bg-brand-forest/10 text-brand-deep-green border border-brand-forest/20' : 'bg-brand-coral/10 text-[#C0504D] border border-[#C0504D]/20'}`}>
+            {roundLabels[round]}
           </div>
         </div>
 
-        <Card className="p-8">
-          <h3 className="font-serif text-xl text-white mb-6">{q?.question}</h3>
+        <Card padding="lg">
+          <h3 className="font-serif text-xl text-brand-deep-green mb-6">{q?.question}</h3>
           
           {isHR && (
-            <div className="mb-6 p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center gap-3">
-              <AlertCircle className="w-5 h-5 text-yellow-400" />
-              <p className="text-sm text-yellow-400/80">Tip: Start with your introduction and be confident!</p>
+            <div className="mb-6 p-4 rounded-md border border-[#E3CFC7] bg-[#F3E7E5] flex items-center gap-3">
+              <AlertCircle className="w-5 h-5 text-[#C0504D]" />
+              <p className="text-sm text-[#C0504D]">Tip: Start with your introduction and be confident!</p>
             </div>
           )}
 
           <div className="mb-6">
-            <label className="block text-xs uppercase tracking-widest text-white/40 mb-3">Your Answer</label>
+            <label className="label">Your Answer</label>
             <textarea
               value={subjectiveAnswer}
               onChange={(e) => setSubjectiveAnswer(e.target.value)}
               rows={8}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
+              className="input-field"
               placeholder="Type your answer here..."
             />
           </div>
 
-          <button
+          <Button
             onClick={() => { handleAnswer(subjectiveAnswer); setSubjectiveAnswer(''); }}
             disabled={submitting || !subjectiveAnswer}
-            className="w-full py-3 rounded-xl bg-white text-black font-medium hover:bg-white/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            variant="primary"
+            size="sm"
+            icon={Send}
           >
             {submitting ? (
-              <Loader2 className="w-5 h-5 animate-spin" />
+              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
             ) : (
-              <>
-                <Send className="w-5 h-5" />
-                Submit Answer
-              </>
+              <span>Submit Answer</span>
             )}
-          </button>
+          </Button>
         </Card>
       </motion.div>
     );
@@ -353,10 +365,10 @@ const Interview = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#030303]">
+      <div className="min-h-screen flex items-center justify-center bg-brand-cream">
         <div className="text-center">
-          <div className="w-16 h-16 border-2 border-violet-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-white/60">Loading interview...</p>
+          <div className="w-12 h-12 border-2 border-brand-forest border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-brand-secondary text-sm">Loading interview...</p>
         </div>
       </div>
     );
@@ -364,9 +376,9 @@ const Interview = () => {
 
   if (!interview) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#030303]">
+      <div className="min-h-screen flex items-center justify-center bg-brand-cream">
         <div className="text-center">
-          <p className="text-white/40">Interview not found</p>
+          <p className="text-brand-secondary text-sm">Interview not found</p>
         </div>
       </div>
     );
@@ -376,26 +388,26 @@ const Interview = () => {
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="min-h-screen bg-[#030303] p-4 md:p-8"
+      className="min-h-screen bg-brand-cream p-4 md:p-8"
     >
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="font-serif text-2xl text-white">
+            <h1 className="font-serif text-2xl text-brand-deep-green">
               {interview.type === 'cse' ? 'CSE/IT' : `Non-CSE (${interview.stream})`} Interview
             </h1>
-            <p className="text-white/40 capitalize">Difficulty: {interview.difficulty}</p>
+            <p className="text-brand-secondary text-sm capitalize">Difficulty: {interview.difficulty}</p>
           </div>
           <button
             onClick={() => setShowCamera(!showCamera)}
-            className={`py-2 px-4 rounded-xl border transition-colors flex items-center gap-2 ${
+            className={`py-2 px-4 rounded-md border transition-base flex items-center gap-2 text-sm font-medium ${
               showCamera 
-                ? 'bg-red-500/20 border-red-500/30 text-red-400' 
-                : 'border-white/10 text-white/60 hover:text-white hover:bg-white/5'
+                ? 'border-[#E3CFC7] bg-[#F3E7E5] text-[#C0504D]' 
+                : 'border-brand-soft-border text-brand-secondary hover:bg-brand-offwhite hover:text-brand-forest'
             }`}
           >
-            {showCamera ? <CameraOff className="w-5 h-5" /> : <Camera className="w-5 h-5" />}
+            {showCamera ? <CameraOff className="w-4 h-4" /> : <Camera className="w-4 h-4" />}
             <span>{showCamera ? 'Stop Camera' : 'Enable Camera'}</span>
           </button>
         </div>
@@ -407,7 +419,7 @@ const Interview = () => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="rounded-2xl overflow-hidden"
+              className="rounded-xl overflow-hidden border border-brand-soft-border"
             >
               <video
                 ref={videoRef}

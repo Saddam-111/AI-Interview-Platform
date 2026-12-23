@@ -4,6 +4,9 @@ import { User, Mail, Briefcase, GraduationCap, Target, FileText, CheckCircle2, A
 import { useAuth } from '../context/AuthContext';
 import { userAPI, aiAPI } from '../utils/api';
 import Card from '../components/ui/Card';
+import Button from '../components/ui/Button';
+import Input from '../components/ui/Input';
+import Avatar from '../components/ui/Avatar';
 
 const Profile = () => {
   const { user, updateUser } = useAuth();
@@ -110,8 +113,8 @@ const Profile = () => {
     >
       {/* Header */}
       <motion.div variants={itemVariants}>
-        <h1 className="font-serif text-4xl text-white mb-2">Profile</h1>
-        <p className="text-white/40">Manage your information</p>
+        <h1 className="font-serif text-3xl text-brand-deep-green mb-1">Profile</h1>
+        <p className="text-brand-secondary">Manage your information</p>
       </motion.div>
 
       {/* Message */}
@@ -119,166 +122,167 @@ const Profile = () => {
         <motion.div 
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`p-4 rounded-xl ${
+          className={`p-4 rounded-md ${
             message.includes('Error') 
-              ? 'bg-red-500/10 border border-red-500/20 text-red-400'
-              : 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
+              ? 'border border-[#E3CFC7] bg-[#F3E7E5] text-[#C0504D]'
+              : 'border border-brand-forest/20 bg-brand-forest/10 text-brand-deep-green'
           }`}
         >
-          {message}
+          <div className="flex items-center gap-3">
+            <div className={`w-5 h-5 rounded-full ${message.includes('Error') ? 'bg-[#C0504D]/20' : 'bg-brand-forest/20'} flex items-center justify-center text-[10px] font-bold`}>
+              {message.includes('Error') ? '!' : '✓'}
+            </div>
+            <span className="text-sm">{message}</span>
+          </div>
         </motion.div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Personal Information */}
-        <motion.div variants={itemVariants}>
-          <Card className="h-full">
+        <motion.div variants={itemVariants} className="lg:col-span-2">
+          <Card className="h-full" padding="md">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center">
-                <User className="w-5 h-5 text-white" />
-              </div>
-              <h2 className="font-serif text-xl text-white">Personal Info</h2>
+              <Avatar src={user?.avatar} name={user?.name} size="lg" />
+              <h2 className="font-serif text-xl text-brand-deep-green">Personal Info</h2>
             </div>
             
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs uppercase tracking-widest text-white/40 mb-2">Full Name</label>
-                <input
+                <label className="label">Full Name</label>
+                <Input
                   type="text"
                   name="name"
+                  icon={User}
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-violet-500/50 focus:outline-none transition-colors"
+                  required
+                  autoComplete="name"
                 />
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-widest text-white/40 mb-2">Email</label>
-                <input
+                <label className="label">Email</label>
+                <Input
                   type="email"
                   value={user?.email || ''}
                   disabled
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white/30 disabled"
+                  className="input-field bg-brand-offwhite text-brand-secondary cursor-not-allowed"
                 />
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-widest text-white/40 mb-2">Role</label>
-                <input
+                <label className="label">Role</label>
+                <Input
                   value={user?.role === 'cse' ? 'CSE/IT' : 'Non-CSE'} 
                   disabled
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white/30 disabled"
+                  className="input-field bg-brand-offwhite text-brand-secondary cursor-not-allowed"
                 />
               </div>
 
               {user?.stream && (
                 <div>
-                  <label className="block text-xs uppercase tracking-widest text-white/40 mb-2">Stream</label>
-                  <input
+                  <label className="label">Stream</label>
+                  <Input
                     value={user.stream}
                     disabled
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white/30 disabled"
+                    className="input-field bg-brand-offwhite text-brand-secondary cursor-not-allowed"
                   />
                 </div>
               )}
 
-              <div className="pt-4 border-t border-white/5">
-                <h3 className="font-medium text-white mb-4">Education</h3>
+              <div className="pt-6 border-t border-brand-soft-border">
+                <h3 className="font-medium text-brand-deep-green mb-4">Education</h3>
                 <div className="space-y-4">
-                  <input
+                  <Input
                     type="text"
                     name="education.degree"
+                    icon={GraduationCap}
                     value={formData.education.degree}
                     onChange={handleChange}
                     placeholder="Degree (e.g., B.Tech in Computer Science)"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
                   />
                   <div className="grid grid-cols-2 gap-4">
-                    <input
+                    <Input
                       type="text"
                       name="education.year"
                       value={formData.education.year}
                       onChange={handleChange}
                       placeholder="Year (e.g., 2025)"
-                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
                     />
-                    <input
+                    <Input
                       type="text"
                       name="education.institution"
+                      icon={Briefcase}
                       value={formData.education.institution}
                       onChange={handleChange}
                       placeholder="Institution"
-                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/5">
-                <h3 className="font-medium text-white mb-4">Preferences</h3>
+              <div className="pt-6 border-t border-brand-soft-border">
+                <h3 className="font-medium text-brand-deep-green mb-4">Preferences</h3>
                 <div className="space-y-4">
-                  <input
+                  <Input
                     type="text"
                     name="preferences.desiredRole"
+                    icon={Target}
                     value={formData.preferences.desiredRole}
                     onChange={handleChange}
                     placeholder="Desired Role (e.g., Software Engineer)"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
                   />
-                  <input
+                  <Input
                     type="text"
                     name="preferences.targetCompanies"
                     value={formData.preferences.targetCompanies}
                     onChange={handleChange}
                     placeholder="Target Companies (comma separated)"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
-              <button
+              <Button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-xl bg-white text-black font-medium hover:bg-white/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                variant="primary"
+                size="lg"
+                fullWidth
+                icon={Save}
               >
-                <Save className="w-5 h-5" />
-                <span>Save Changes</span>
-              </button>
+                {loading ? 'Saving...' : 'Save Changes'}
+              </Button>
             </form>
           </Card>
         </motion.div>
 
         {/* Resume & Account */}
-        <div className="space-y-4">
+        <div className="space-y-4 lg:col-span-1">
           {/* Resume Section */}
           <motion.div variants={itemVariants}>
-            <Card>
+            <Card padding="md">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-                  <FileText className="w-5 h-5 text-white" />
+                <div className="w-10 h-10 rounded-xl bg-brand-light-green flex items-center justify-center text-brand-deep-green">
+                  <FileText className="w-5 h-5" />
                 </div>
-                <h2 className="font-serif text-xl text-white">Resume</h2>
+                <h2 className="font-serif text-xl text-brand-deep-green">Resume</h2>
               </div>
               
               {user?.resume?.uploaded ? (
                 <div className="mb-6">
-                  <motion.div 
-                    initial={{ scale: 0.9, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/10 mb-4"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                  <div className="flex items-center gap-3 p-4 rounded-md border border-brand-forest/20 bg-brand-forest/5 mb-4">
+                    <div className="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center">
+                      <CheckCircle2 className="w-5 h-5 text-brand-forest" />
                     </div>
                     <div>
-                      <p className="font-medium text-emerald-400">Resume Uploaded</p>
-                      <p className="text-sm text-white/50">Ready for AI interviews</p>
+                      <p className="font-medium text-brand-deep-green">Resume Uploaded</p>
+                      <p className="text-sm text-brand-muted">Ready for AI interviews</p>
                     </div>
-                  </motion.div>
+                  </div>
                   
                   {user?.resume?.parsed?.skills && (
                     <div>
-                      <h4 className="font-medium text-white/70 mb-3">Detected Skills:</h4>
+                      <h4 className="font-medium text-brand-deep-green mb-3">Detected Skills:</h4>
                       <div className="flex flex-wrap gap-2">
                         {user.resume.parsed.skills.map((skill, i) => (
                           <motion.span
@@ -286,7 +290,7 @@ const Profile = () => {
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
                             transition={{ delay: i * 0.05 }}
-                            className="px-3 py-1.5 bg-violet-500/20 text-violet-300 rounded-full text-sm"
+                            className="px-3 py-1.5 rounded-full border border-brand-soft-border text-brand-secondary text-xs font-medium"
                           >
                             {skill}
                           </motion.span>
@@ -297,63 +301,59 @@ const Profile = () => {
                 </div>
               ) : (
                 <div className="mb-6">
-                  <motion.div 
-                    initial={{ scale: 0.9, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    className="flex items-center gap-3 p-4 rounded-xl bg-yellow-500/10"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center">
-                      <AlertCircle className="w-5 h-5 text-yellow-400" />
+                  <div className="flex items-center gap-3 p-4 rounded-md border border-[#E3CFC7] bg-[#F3E7E5]">
+                    <div className="w-10 h-10 rounded-full bg-[#C0504D]/10 flex items-center justify-center">
+                      <AlertCircle className="w-5 h-5 text-[#C0504D]" />
                     </div>
                     <div>
-                      <p className="font-medium text-yellow-400">No Resume</p>
-                      <p className="text-sm text-white/50">Upload to get personalized interviews</p>
+                      <p className="font-medium text-[#C0504D]">No Resume</p>
+                      <p className="text-sm text-brand-secondary">Upload to get personalized interviews</p>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
               )}
 
               <div className="mb-4">
-                <label className="block text-xs uppercase tracking-widest text-white/40 mb-2">
-                  Paste Resume Text
-                </label>
+                <label className="label">Paste Resume Text</label>
                 <textarea
                   name="resumeText"
                   value={formData.resumeText}
                   onChange={handleChange}
                   rows={8}
                   placeholder="Paste your resume content here..."
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-violet-500/50 focus:outline-none resize-none transition-colors"
+                  className="input-field"
                 />
               </div>
 
-              <button
+              <Button
                 onClick={handleResumeUpload}
                 disabled={loading}
-                className="w-full py-3 rounded-xl border border-white/10 text-white hover:bg-white/5 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                variant="outline"
+                size="sm"
+                fullWidth
+                icon={FileText}
               >
-                <FileText className="w-5 h-5" />
-                <span>Parse Resume with AI</span>
-              </button>
+                {loading ? 'Parsing...' : 'Parse Resume with AI'}
+              </Button>
             </Card>
           </motion.div>
 
           {/* Account Section */}
           <motion.div variants={itemVariants}>
-            <Card>
+            <Card padding="md">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-white" />
+                <div className="w-10 h-10 rounded-xl bg-[#F3E7E5] flex items-center justify-center text-[#C0504D]">
+                  <Shield className="w-5 h-5" />
                 </div>
-                <h2 className="font-serif text-xl text-white">Account</h2>
+                <h2 className="font-serif text-xl text-brand-deep-green">Account</h2>
               </div>
               
               <div className="space-y-3">
-                <button className="w-full py-3 rounded-xl border border-white/10 text-white/60 hover:text-white hover:bg-white/5 transition-colors text-left flex items-center gap-3">
+                <button className="w-full py-3 rounded-md border border-brand-soft-border text-brand-secondary text-left flex items-center gap-3 hover:bg-brand-offwhite hover:text-brand-forest transition-base">
                   <Shield className="w-5 h-5" />
                   <span>Change Password</span>
                 </button>
-                <button className="w-full py-3 rounded-xl border border-white/10 text-red-400/60 hover:text-red-400 hover:bg-red-500/5 transition-colors text-left flex items-center gap-3">
+                <button className="w-full py-3 rounded-md border border-brand-soft-border text-[#C0504D]/60 text-left flex items-center gap-3 hover:bg-[#F3E7E5] hover:text-[#C0504D] transition-base">
                   <Shield className="w-5 h-5" />
                   <span>Delete Account</span>
                 </button>
